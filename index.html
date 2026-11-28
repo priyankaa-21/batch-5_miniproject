@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClaimGuard | Insurance Risk Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span class="brand-icon">🛡</span>
+            <h2>ClaimGuard</h2>
+        </div>
+
+        <nav>
+            <a href="#" class="active" data-view="dashboard">Dashboard</a>
+            <a href="#" data-view="allClaims">All Claims</a>
+            <a href="#" data-view="riskAnalysis">Risk Analysis</a>
+            <a href="#" data-view="triage">Triage Queue</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            Insurance Claims<br>
+            Risk Management System
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HEADER -->
+        <header class="top-header">
+            <div>
+                <h1>Claims Dashboard</h1>
+                <p>Insurance claims overview and risk analysis</p>
+            </div>
+
+            <div class="admin-card">
+                <span>👤</span>
+                <div>
+                    <strong>Claims Adjuster</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD WELCOME -->
+        <section class="welcome-banner" id="dashboardWelcome">
+            <h2>Welcome to ClaimGuard</h2>
+            <p>Monitor, analyze and prioritize insurance claims.</p>
+        </section>
+
+        <!-- DASHBOARD STATS -->
+        <section class="stats-grid" id="dashboardStats">
+
+            <div class="stat-card">
+                <p>Total Claims</p>
+                <h2 id="totalClaims">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>High Risk</p>
+                <h2 id="highRisk" class="high-text">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Medium Risk</p>
+                <h2 id="mediumRisk" class="medium-text">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <p>Low Risk</p>
+                <h2 id="lowRisk" class="low-text">0</h2>
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD RECENT CLAIMS -->
+        <section class="content-card" id="dashboardClaims">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Recent Claims</h2>
+                    <p>Review insurance claims and risk levels</p>
+                </div>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search claims..."
+                >
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Claimant</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Risk Score</th>
+                            <th>Risk Level</th>
+                            <th>Claim Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="claimsTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- ALL CLAIMS -->
+        <section
+            class="all-claims-section content-card"
+            id="allClaimsSection"
+            style="display: none;"
+        >
+
+            <div class="section-heading">
+                <div>
+                    <h2>All Claims</h2>
+                    <p>Complete list of insurance claims and their risk assessment</p>
+                </div>
+
+                <input
+                    type="text"
+                    id="allClaimsSearch"
+                    placeholder="Search claims..."
+                >
+            </div>
+
+            <!-- FILTER + SORT + EXPORT -->
+            <div class="claims-filter-bar">
+
+                <button class="filter-btn active" data-risk="All">
+                    All Claims
+                </button>
+
+                <button class="filter-btn" data-risk="High">
+                    High Risk
+                </button>
+
+                <button class="filter-btn" data-risk="Medium">
+                    Medium Risk
+                </button>
+
+                <button class="filter-btn" data-risk="Low">
+                    Low Risk
+                </button>
+
+                <select id="claimsSort" class="claims-sort">
+                    <option value="riskHigh">Highest Risk First</option>
+                    <option value="riskLow">Lowest Risk First</option>
+                    <option value="amountHigh">Highest Amount First</option>
+                    <option value="amountLow">Lowest Amount First</option>
+                    <option value="nameAZ">Customer Name A–Z</option>
+                </select>
+
+                <button id="exportClaimsBtn" class="export-btn">
+                    ↓ Export Claims
+                </button>
+
+            </div>
+
+            <div class="claims-result-info">
+                Showing <strong id="filteredClaimsCount">0</strong> claims
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Claim ID</th>
+                            <th>Claimant</th>
+                            <th>Insurance Type</th>
+                            <th>Amount</th>
+                            <th>Risk Score</th>
+                            <th>Risk Level</th>
+                            <th>Risk Factors</th>
+                            <th>Claim Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="allClaimsTable"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- RISK ANALYSIS -->
+        <section
+            class="risk-analysis-section"
+            id="riskAnalysisSection"
+            style="display: none;"
+        >
+
+            <div class="section-heading">
+                <div>
+                    <h2>Risk Analysis Overview</h2>
+                    <p>Statistical analysis of all insurance claims</p>
+                </div>
+            </div>
+
+            <!-- SUMMARY CARDS -->
+            <div class="analysis-stats">
+
+                <div class="stat-card">
+                    <p>Total Analyzed</p>
+                    <h2 id="analysisTotalClaims">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Average Risk Score</p>
+                    <h2 id="averageRiskScore">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>High Risk Claims</p>
+                    <h2 id="analysisHighRisk" class="high-text">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Claim Amount</p>
+                    <h2 id="totalClaimAmount">₹0</h2>
+                </div>
+
+            </div>
+
+            <!-- ANALYSIS PANELS -->
+            <div class="analysis-grid">
+
+                <!-- RISK DISTRIBUTION -->
+                <div class="content-card">
+
+                    <h2>Risk Distribution</h2>
+                    <p class="sub-heading">Claims grouped by risk level</p>
+
+                    <div class="distribution-item">
+                        <div class="distribution-heading">
+                            <span>High Risk</span>
+                            <strong id="highRiskDistribution">0 (0%)</strong>
+                        </div>
+
+                        <div class="distribution-track">
+                            <div
+                                class="distribution-bar high-bar"
+                                id="highRiskBar"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <div class="distribution-item">
+                        <div class="distribution-heading">
+                            <span>Medium Risk</span>
+                            <strong id="mediumRiskDistribution">0 (0%)</strong>
+                        </div>
+
+                        <div class="distribution-track">
+                            <div
+                                class="distribution-bar medium-bar"
+                                id="mediumRiskBar"
+                            ></div>
+                        </div>
+                    </div>
+
+                    <div class="distribution-item">
+                        <div class="distribution-heading">
+                            <span>Low Risk</span>
+                            <strong id="lowRiskDistribution">0 (0%)</strong>
+                        </div>
+
+                        <div class="distribution-track">
+                            <div
+                                class="distribution-bar low-bar"
+                                id="lowRiskBar"
+                            ></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- COMMON RISK FACTORS -->
+                <div class="content-card">
+
+                    <h2>Common Risk Factors</h2>
+                    <p class="sub-heading">
+                        Most frequently detected risk indicators
+                    </p>
+
+                    <div id="commonRiskFactors"></div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TRIAGE QUEUE -->
+        <section
+            class="triage-section"
+            id="triageSection"
+            style="display: none;"
+        >
+
+            <div class="section-heading">
+                <div>
+                    <h2>Triage Queue</h2>
+                    <p>Claims arranged according to risk priority</p>
+                </div>
+            </div>
+
+            <!-- TRIAGE SUMMARY -->
+            <div class="triage-summary">
+
+                <div class="triage-summary-card urgent-summary">
+                    <span>Urgent Review</span>
+                    <h2 id="urgentCount">0</h2>
+                </div>
+
+                <div class="triage-summary-card review-summary">
+                    <span>Review Required</span>
+                    <h2 id="reviewCount">0</h2>
+                </div>
+
+                <div class="triage-summary-card normal-summary">
+                    <span>Normal Processing</span>
+                    <h2 id="normalCount">0</h2>
+                </div>
+
+            </div>
+
+            <div id="triageList"></div>
+
+        </section>
+
+        <!-- CLAIM DETAILS MODAL -->
+        <div id="claimModal" class="modal-overlay">
+
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h2>Claim Details</h2>
+                    <button id="closeModal" class="close-btn">×</button>
+                </div>
+
+                <div id="claimDetails"></div>
+
+                <div id="riskBreakdown"></div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script src="js/riskEngine.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

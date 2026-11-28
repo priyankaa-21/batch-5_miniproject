@@ -1,0 +1,123 @@
+
+[
+    {
+        "id": "CLM-1001",
+        "customer": "Rahul Sharma",
+        "type": "Health",
+        "amount": 85000,
+        "policyAgeDays": 420,
+        "previousClaims": 0,
+        "documentsComplete": true,
+        "inconsistentDetails": false
+    },
+    {
+        "id": "CLM-1002",
+        "customer": "Priya Verma",
+        "type": "Vehicle",
+        "amount": 620000,
+        "policyAgeDays": 12,
+        "previousClaims": 3,
+        "documentsComplete": false,
+        "inconsistentDetails": true
+    },
+    {
+        "id": "CLM-1003",
+        "customer": "Amit Singh",
+        "type": "Life",
+        "amount": 250000,
+        "policyAgeDays": 250,
+        "previousClaims": 1,
+        "documentsComplete": true,
+        "inconsistentDetails": false
+    },
+    {
+        "id": "CLM-1004",
+        "customer": "Neha Gupta",
+        "type": "Health",
+        "amount": 450000,
+        "policyAgeDays": 20,
+        "previousClaims": 0,
+        "documentsComplete": false,
+        "inconsistentDetails": false
+    },
+    {
+        "id": "CLM-1005",
+        "customer": "Arjun Mehta",
+        "type": "Vehicle",
+        "amount": 120000,
+        "policyAgeDays": 900,
+        "previousClaims": 2,
+        "documentsComplete": true,
+        "inconsistentDetails": true
+    },
+    {
+        "id": "CLM-1006",
+        "customer": "Sneha Kapoor",
+        "type": "Property",
+        "amount": 750000,
+        "policyAgeDays": 1500,
+        "previousClaims": 0,
+        "documentsComplete": true,
+        "inconsistentDetails": false
+    },
+    {
+        "id": "CLM-1007",
+        "customer": "Vikram Yadav",
+        "type": "Health",
+        "amount": 180000,
+        "policyAgeDays": 10,
+        "previousClaims": 2,
+        "documentsComplete": false,
+        "inconsistentDetails": true
+    },
+    {
+        "id": "CLM-1008",
+        "customer": "Anjali Mishra",
+        "type": "Vehicle",
+        "amount": 95000,
+        "policyAgeDays": 700,
+        "previousClaims": 0,
+        "documentsComplete": true,
+        "inconsistentDetails": false
+    },
+    {
+        "id": "CLM-1009",
+        "customer": "Karan Malhotra",
+        "type": "Property",
+        "amount": 850000,
+        "policyAgeDays": 60,
+        "previousClaims": 1,
+        "documentsComplete": false,
+        "inconsistentDetails": true
+    },
+    {
+        "id": "CLM-1010",
+        "customer": "Pooja Agarwal",
+        "type": "Health",
+        "amount": 300000,
+        "policyAgeDays": 365,
+        "previousClaims": 0,
+        "documentsComplete": true,
+        "inconsistentDetails": false
+    },
+    {
+        "id": "CLM-1011",
+        "customer": "Rohit Kumar",
+        "type": "Vehicle",
+        "amount": 550000,
+        "policyAgeDays": 15,
+        "previousClaims": 2,
+        "documentsComplete": true,
+        "inconsistentDetails": false
+    },
+    {
+        "id": "CLM-1012",
+        "customer": "Simran Kaur",
+        "type": "Life",
+        "amount": 50000,
+        "policyAgeDays": 1800,
+        "previousClaims": 0,
+        "documentsComplete": true,
+        "inconsistentDetails": false
+    }
+]
