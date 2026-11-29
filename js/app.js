@@ -3,8 +3,6 @@ let riskAnimationId = 0;
 let selectedRiskFilter = "All";
 let selectedSort = "riskHigh";
 
-// ================= CLAIM STATUS MANAGEMENT =================
-
 const STATUS_OPTIONS = [
     "Pending",
     "Under Review",
@@ -47,8 +45,6 @@ function renderStatusBadge(status) {
         </span>
     `;
 }
-
-// ================= RISK CALCULATION =================
 
 function calculateRisk(claim) {
     let score = 0;
@@ -112,9 +108,6 @@ function calculateRisk(claim) {
         reasons
     };
 }
-
-// ================= LOAD CLAIMS =================
-
 async function loadClaims() {
     try {
         const response = await fetch("data/claims.json");
@@ -160,8 +153,6 @@ async function loadClaims() {
         );
     }
 }
-
-// ================= DASHBOARD =================
 
 function renderDashboard(claims = allClaims) {
 
@@ -223,8 +214,6 @@ function renderDashboard(claims = allClaims) {
         table.appendChild(row);
     });
 }
-
-// ================= ALL CLAIMS =================
 
 function renderAllClaims() {
 
@@ -336,8 +325,6 @@ function renderAllClaims() {
         table.appendChild(row);
     });
 }
-
-// ================= RISK ANALYSIS =================
 
 function renderRiskAnalysis() {
 
@@ -461,8 +448,6 @@ function renderRiskAnalysis() {
         factorsContainer.appendChild(item);
     });
 }
-
-// ================= TRIAGE QUEUE =================
 
 function getPriority(claim) {
 
@@ -591,8 +576,6 @@ function renderTriageQueue() {
     });
 }
 
-// ================= SIDEBAR NAVIGATION =================
-
 function showView(view) {
 
     const sections = [
@@ -646,8 +629,6 @@ function showView(view) {
         }
     });
 }
-
-// ================= ANIMATED RISK SCORE =================
 
 function animateRiskScore(claim) {
 
@@ -788,8 +769,6 @@ function animateRiskScore(claim) {
 
     animateNextFactor();
 }
-
-// ================= CLAIM DETAILS MODAL =================
 
 function openClaimDetails(claim) {
 
@@ -940,8 +919,6 @@ function openClaimDetails(claim) {
     animateRiskScore(claim);
 }
 
-// ================= UPDATE CLAIM STATUS =================
-
 function updateClaimStatus(claimId, newStatus) {
 
     if (!STATUS_OPTIONS.includes(newStatus)) {
@@ -990,8 +967,6 @@ function updateClaimStatus(claimId, newStatus) {
     }
 }
 
-// ================= MODAL CLOSE =================
-
 document.getElementById("closeModal")
     .addEventListener("click", () => {
 
@@ -1013,8 +988,6 @@ document.getElementById("claimModal")
         }
     });
 
-// ================= DASHBOARD SEARCH =================
-
 document.getElementById("searchInput")
     .addEventListener("input", function() {
 
@@ -1032,16 +1005,12 @@ document.getElementById("searchInput")
         renderDashboard(filteredClaims);
     });
 
-// ================= ALL CLAIMS SEARCH =================
-
 document.getElementById("allClaimsSearch")
     .addEventListener("input", () => {
 
         renderAllClaims();
 
     });
-
-// ================= RISK FILTERS =================
 
 document.querySelectorAll(".filter-btn")
     .forEach(button => {
@@ -1061,8 +1030,6 @@ document.querySelectorAll(".filter-btn")
         });
     });
 
-// ================= CLAIM SORTING =================
-
 document.getElementById("claimsSort")
     .addEventListener("change", function() {
 
@@ -1070,8 +1037,6 @@ document.getElementById("claimsSort")
 
         renderAllClaims();
     });
-
-// ================= SIDEBAR LINKS =================
 
 document.querySelectorAll(".sidebar nav a")
     .forEach(link => {
@@ -1083,8 +1048,6 @@ document.querySelectorAll(".sidebar nav a")
             showView(link.dataset.view);
         });
     });
-
-// ================= CSV EXPORT =================
 
 function exportClaimsToCSV() {
 
@@ -1197,7 +1160,5 @@ function exportClaimsToCSV() {
 
 document.getElementById("exportClaimsBtn")
     .addEventListener("click", exportClaimsToCSV);
-
-// ================= START APP =================
 
 loadClaims();
