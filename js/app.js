@@ -1,3 +1,4 @@
+
 let allClaims = [];
 let riskAnimationId = 0;
 let selectedRiskFilter = "All";
